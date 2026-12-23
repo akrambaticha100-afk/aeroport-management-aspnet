@@ -1,0 +1,43 @@
+@model IEnumerable<App_Voyage.Models.Pilote>
+
+@{
+    ViewData["Title"] = "Rechercher un pilote par nom";
+}
+
+<h1>Rechercher un pilote par nom</h1>
+
+<form asp-action="RechercherParNom" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="nom" value="@ViewBag.Nom" class="form-control" placeholder="Nom du pilote..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+        <a asp-action="RechercherParNom" class="btn btn-outline-secondary">Réinitialiser</a>
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NomPil)</th>
+            <th>@Html.DisplayNameFor(model => model.PrenomPil)</th>
+            <th>@Html.DisplayNameFor(model => model.VilleDomicile)</th>
+            <th>@Html.DisplayNameFor(model => model.NumTel)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.Salaire)</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NomPil)</td>
+            <td>@Html.DisplayFor(modelItem => item.PrenomPil)</td>
+            <td>@Html.DisplayFor(modelItem => item.VilleDomicile)</td>
+            <td>@Html.DisplayFor(modelItem => item.NumTel)</td>
+            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+            <td>@Html.DisplayFor(modelItem => item.Salaire)</td>
+        </tr>
+}
+    </tbody>
+</table>

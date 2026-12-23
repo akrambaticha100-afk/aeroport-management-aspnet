@@ -1,0 +1,101 @@
+@model IEnumerable<App_Voyage.Models.Pilote>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+    </p>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h6 class="card-title">Requêtes LINQ — Pilotes</h6>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a asp-action="PilotesNomContientI" class="btn btn-outline-primary btn-sm">Q1 : Nom contient « I »</a>
+            <a asp-action="PilotesRabatSalaire" class="btn btn-outline-primary btn-sm">Q2 : Rabat &gt; 18000 DH</a>
+            <a asp-action="PilotesParSalaireDesc" class="btn btn-outline-primary btn-sm">Q4 : Salaire décroissant</a>
+            <a asp-action="PilotesCasablancaSalaire" class="btn btn-outline-primary btn-sm">Q5 : Casablanca &lt; 20000 DH</a>
+            <a asp-action="TrierParVilleEtSalaire" class="btn btn-outline-success btn-sm">Q7 : Trier par Ville puis Salaire</a>
+        </div>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <form asp-action="RechercherParNom" method="get" class="input-group input-group-sm">
+                    <input type="text" name="nom" class="form-control" placeholder="Q6 : Rechercher un pilote par nom..." />
+                    <button type="submit" class="btn btn-primary">Rechercher</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <form asp-action="RechercherMultiCriteres" method="get" class="input-group input-group-sm">
+                    <input type="text" name="recherche" class="form-control" placeholder="Q9 : Nom, Prénom, Ville, Tél, Email, Salaire..." />
+                    <button type="submit" class="btn btn-success">Rechercher</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NomPil)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PrenomPil)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VilleDomicile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumTel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salaire)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomPil)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrenomPil)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VilleDomicile)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumTel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Salaire)
+            </td>
+            <td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.NumPil">Edit</a> <text>|</text>
+                }
+                <a asp-action="Details" asp-route-id="@item.NumPil">Details</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <text>|</text> <a asp-action="Delete" asp-route-id="@item.NumPil">Delete</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

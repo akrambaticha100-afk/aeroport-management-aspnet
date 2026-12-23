@@ -1,0 +1,36 @@
+@model IEnumerable<App_Voyage.Models.Vol>
+
+@{
+    ViewData["Title"] = "Vols effectués en septembre 2017";
+}
+
+<h1>Vols effectués en septembre 2017</h1>
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.VilleDepart)</th>
+            <th>@Html.DisplayNameFor(model => model.VilleArrivee)</th>
+            <th>@Html.DisplayNameFor(model => model.DateDepart)</th>
+            <th>@Html.DisplayNameFor(model => model.DateArrivee)</th>
+            <th>Avion</th>
+            <th>Pilote</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.VilleDepart)</td>
+            <td>@Html.DisplayFor(modelItem => item.VilleArrivee)</td>
+            <td>@Html.DisplayFor(modelItem => item.DateDepart)</td>
+            <td>@Html.DisplayFor(modelItem => item.DateArrivee)</td>
+            <td>@Html.DisplayFor(modelItem => item.NumAvNavigation!.NomAv)</td>
+            <td>@Html.DisplayFor(modelItem => item.NumPilNavigation!.NomPil)</td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,57 @@
+@model IEnumerable<App_Voyage.Models.Avion>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p class="d-flex gap-2">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary btn-sm">Create New</a>
+    }
+    <a asp-action="TrierParCapacite" class="btn btn-outline-success btn-sm">Q8 : Trier par capacité</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NomAv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Capacite)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Localisation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomAv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Capacite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Localisation)
+            </td>
+            <td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.NumAv">Edit</a> <text>|</text>
+                }
+                <a asp-action="Details" asp-route-id="@item.NumAv">Details</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <text>|</text> <a asp-action="Delete" asp-route-id="@item.NumAv">Delete</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

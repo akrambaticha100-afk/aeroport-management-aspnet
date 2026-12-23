@@ -1,0 +1,30 @@
+@model IEnumerable<App_Voyage.Models.Avion>
+
+@{
+    ViewData["Title"] = "Avions triés par capacité";
+}
+
+<h1>Avions triés selon la capacité</h1>
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.NomAv)</th>
+            <th>@Html.DisplayNameFor(model => model.Capacite)</th>
+            <th>@Html.DisplayNameFor(model => model.Localisation)</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NomAv)</td>
+            <td>@Html.DisplayFor(modelItem => item.Capacite)</td>
+            <td>@Html.DisplayFor(modelItem => item.Localisation)</td>
+        </tr>
+}
+    </tbody>
+</table>

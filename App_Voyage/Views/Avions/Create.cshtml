@@ -1,0 +1,48 @@
+@model App_Voyage.Models.Avion
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Avion</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="NumAv" class="control-label"></label>
+                <input asp-for="NumAv" class="form-control" />
+                <span asp-validation-for="NumAv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NomAv" class="control-label"></label>
+                <input asp-for="NomAv" class="form-control" />
+                <span asp-validation-for="NomAv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Capacite" class="control-label"></label>
+                <input asp-for="Capacite" class="form-control" />
+                <span asp-validation-for="Capacite" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Localisation" class="control-label"></label>
+                <input asp-for="Localisation" class="form-control" />
+                <span asp-validation-for="Localisation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

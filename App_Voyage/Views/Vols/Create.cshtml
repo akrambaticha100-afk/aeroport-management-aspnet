@@ -1,0 +1,61 @@
+@model App_Voyage.Models.Vol
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Vol</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="NumVol" class="control-label"></label>
+                <input asp-for="NumVol" class="form-control" />
+                <span asp-validation-for="NumVol" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NumPil" class="control-label"></label>
+                <select asp-for="NumPil" class ="form-control" asp-items="ViewBag.NumPil"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="NumAv" class="control-label"></label>
+                <select asp-for="NumAv" class ="form-control" asp-items="ViewBag.NumAv"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="VilleDepart" class="control-label"></label>
+                <input asp-for="VilleDepart" class="form-control" />
+                <span asp-validation-for="VilleDepart" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VilleArrivee" class="control-label"></label>
+                <input asp-for="VilleArrivee" class="form-control" />
+                <span asp-validation-for="VilleArrivee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateDepart" class="control-label"></label>
+                <input asp-for="DateDepart" class="form-control" />
+                <span asp-validation-for="DateDepart" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateArrivee" class="control-label"></label>
+                <input asp-for="DateArrivee" class="form-control" />
+                <span asp-validation-for="DateArrivee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
